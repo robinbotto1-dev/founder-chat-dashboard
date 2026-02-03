@@ -1,0 +1,577 @@
+{
+  "programs": [
+    {
+      "id": "ycombinator",
+      "name": "Y Combinator",
+      "shortName": "YC",
+      "type": "Accelerator",
+      "investment": "$500K",
+      "equity": "7%",
+      "location": "San Francisco, CA (in-person required)",
+      "applyUrl": "https://apply.ycombinator.com/",
+      "nextDeadline": {
+        "batch": "Current Batch",
+        "deadline": "2026-02-10T04:59:59.000Z",
+        "deadlineDisplay": "February 9 at 8pm PT",
+        "scrapedAt": "2026-02-03T03:00:02.000Z"
+      }
+    },
+    {
+      "id": "sequoia-arc",
+      "name": "Sequoia Arc",
+      "shortName": "Arc",
+      "type": "Accelerator",
+      "investment": "$1M",
+      "equity": "~7%",
+      "location": "San Francisco (hybrid)",
+      "applyUrl": "https://www.sequoiacap.com/arc/",
+      "nextDeadline": null
+    },
+    {
+      "id": "south-park-commons",
+      "name": "South Park Commons",
+      "shortName": "SPC",
+      "type": "Community/Fellowship",
+      "investment": "$1M",
+      "equity": "7%",
+      "location": "San Francisco",
+      "applyUrl": "https://www.southparkcommons.com/apply",
+      "nextDeadline": {
+        "batch": "Spring 2026 Fellowship",
+        "deadline": "2027-02-02T04:59:59.000Z",
+        "deadlineDisplay": "Feb 1",
+        "status": "open",
+        "scrapedAt": "2026-02-03T03:00:01.942Z"
+      }
+    },
+    {
+      "id": "techstars",
+      "name": "Techstars",
+      "shortName": "Techstars",
+      "type": "Accelerator",
+      "investment": "$120K",
+      "equity": "6%",
+      "location": "Multiple cities worldwide",
+      "applyUrl": "https://www.techstars.com/accelerators",
+      "nextDeadline": null
+    },
+    {
+      "id": "500-global",
+      "name": "500 Global",
+      "shortName": "500",
+      "type": "Accelerator",
+      "investment": "$150K",
+      "equity": "6%",
+      "location": "San Francisco / Remote options",
+      "applyUrl": "https://500.co/accelerators",
+      "nextDeadline": null
+    },
+    {
+      "id": "a16z-speedrun",
+      "name": "a16z Speedrun",
+      "shortName": "Speedrun",
+      "type": "Accelerator",
+      "investment": "$750K",
+      "equity": "7%",
+      "location": "San Francisco (in-person)",
+      "applyUrl": "https://a16z.com/speedrun/",
+      "nextDeadline": null
+    },
+    {
+      "id": "neo",
+      "name": "Neo",
+      "shortName": "Neo",
+      "type": "Community/Fellowship",
+      "investment": "Up to $200K",
+      "equity": "0%",
+      "location": "Remote-first",
+      "applyUrl": "https://neo.com/",
+      "nextDeadline": null
+    },
+    {
+      "id": "entrepreneur-first",
+      "name": "Entrepreneur First",
+      "shortName": "EF",
+      "type": "Accelerator",
+      "investment": "Up to $250K",
+      "equity": "10%",
+      "location": "Multiple (London, Singapore, Berlin, Paris, Bangalore, Toronto)",
+      "applyUrl": "https://www.joinef.com/",
+      "nextDeadline": null
+    },
+    {
+      "id": "antler",
+      "name": "Antler",
+      "shortName": "Antler",
+      "type": "Accelerator",
+      "investment": "$250K",
+      "equity": "~10%",
+      "location": "28 cities globally",
+      "applyUrl": "https://www.antler.co/apply",
+      "nextDeadline": {
+        "batch": "Singapore",
+        "deadline": "2026-02-23T23:59:59Z",
+        "deadlineDisplay": "February 23, 2026"
+      }
+    },
+    {
+      "id": "on-deck",
+      "name": "On Deck",
+      "shortName": "OD",
+      "type": "Community/Fellowship",
+      "investment": "Varies",
+      "equity": "0%",
+      "location": "Remote",
+      "applyUrl": "https://www.beondeck.com/",
+      "nextDeadline": null
+    },
+    {
+      "id": "pear-vc",
+      "name": "Pear VC",
+      "shortName": "Pear",
+      "type": "Accelerator",
+      "investment": "$250K-2M",
+      "equity": "Varies",
+      "location": "Palo Alto, CA",
+      "applyUrl": "https://pear.vc/",
+      "nextDeadline": null
+    },
+    {
+      "id": "founders-inc",
+      "name": "Founders Inc",
+      "shortName": "F.Inc",
+      "type": "Community/Accelerator",
+      "investment": "Varies",
+      "equity": "Varies",
+      "location": "San Francisco (Fort Mason)",
+      "applyUrl": "https://f.inc/",
+      "nextDeadline": null
+    },
+    {
+      "id": "angelpad",
+      "name": "AngelPad",
+      "shortName": "AngelPad",
+      "type": "Accelerator",
+      "investment": "$120K",
+      "equity": "~5-7%",
+      "location": "NYC and San Francisco",
+      "applyUrl": "https://angelpad.com/#apply",
+      "nextDeadline": null
+    },
+    {
+      "id": "sosv-hax",
+      "name": "SOSV HAX",
+      "shortName": "HAX",
+      "type": "Accelerator",
+      "investment": "Up to $550K",
+      "equity": "~7%",
+      "location": "Newark, NJ",
+      "applyUrl": "https://sosv.com/apply/hax",
+      "nextDeadline": null
+    },
+    {
+      "id": "sosv-indiebio",
+      "name": "SOSV IndieBio",
+      "shortName": "IndieBio",
+      "type": "Accelerator",
+      "investment": "Up to $550K",
+      "equity": "~7%",
+      "location": "San Francisco and New York City",
+      "applyUrl": "https://sosv.com/apply/indiebio",
+      "nextDeadline": null
+    },
+    {
+      "id": "village-global",
+      "name": "Village Global",
+      "shortName": "Village",
+      "type": "VC/Network",
+      "investment": "$500K-$3M",
+      "equity": "Varies",
+      "location": "Global",
+      "applyUrl": "https://www.villageglobal.com/contact-us",
+      "nextDeadline": null
+    },
+    {
+      "id": "hustle-fund",
+      "name": "Hustle Fund",
+      "shortName": "Hustle",
+      "type": "VC/Accelerator",
+      "investment": "$25K-$500K",
+      "equity": "Varies",
+      "location": "San Carlos, CA (Remote-friendly)",
+      "applyUrl": "https://hustlefund.typeform.com/to/UGTnIt",
+      "nextDeadline": null
+    },
+    {
+      "id": "1517-fund",
+      "name": "1517 Fund",
+      "shortName": "1517",
+      "type": "VC/Fellowship",
+      "investment": "$50K-$1M",
+      "equity": "Varies",
+      "location": "Remote-friendly",
+      "applyUrl": "https://www.1517fund.com/",
+      "nextDeadline": null
+    },
+    {
+      "id": "masschallenge",
+      "name": "MassChallenge",
+      "shortName": "MassChallenge",
+      "type": "Accelerator",
+      "investment": "Cash awards up to $100K",
+      "equity": "0%",
+      "location": "Boston, Mexico City, Israel, Switzerland, Texas",
+      "applyUrl": "https://masschallenge.org/programs",
+      "nextDeadline": null
+    },
+    {
+      "id": "plug-and-play",
+      "name": "Plug and Play Tech Center",
+      "shortName": "PnP",
+      "type": "Accelerator",
+      "investment": "$50K-$250K",
+      "equity": "Varies",
+      "location": "Sunnyvale, CA + 45 global locations",
+      "applyUrl": "https://www.plugandplaytechcenter.com/join/",
+      "nextDeadline": null
+    },
+    {
+      "id": "alchemist",
+      "name": "Alchemist Accelerator",
+      "shortName": "Alchemist",
+      "type": "Accelerator",
+      "investment": "$25K",
+      "equity": "~5%",
+      "location": "San Francisco Bay Area",
+      "applyUrl": "https://www.alchemistaccelerator.com/apply",
+      "nextDeadline": null
+    },
+    {
+      "id": "gener8tor",
+      "name": "Gener8tor",
+      "shortName": "gBETA",
+      "type": "Accelerator",
+      "investment": "$100K-$150K",
+      "equity": "6-8%",
+      "location": "Multiple US cities (Midwest focus)",
+      "applyUrl": "https://www.gener8tor.com/accelerator",
+      "nextDeadline": null
+    },
+    {
+      "id": "dreamit",
+      "name": "Dreamit Ventures",
+      "shortName": "Dreamit",
+      "type": "Accelerator",
+      "investment": "$500K",
+      "equity": "6%",
+      "location": "Philadelphia, Austin, NYC (virtual options)",
+      "applyUrl": "https://www.dreamit.com/apply",
+      "nextDeadline": null
+    },
+    {
+      "id": "launch-accelerator",
+      "name": "LAUNCH Accelerator",
+      "shortName": "LAUNCH",
+      "type": "Accelerator",
+      "investment": "$100K",
+      "equity": "6%",
+      "location": "San Francisco",
+      "applyUrl": "https://www.launch.co/accelerator",
+      "nextDeadline": null
+    },
+    {
+      "id": "startx",
+      "name": "StartX",
+      "shortName": "StartX",
+      "type": "Accelerator",
+      "investment": "Resources worth $1M+",
+      "equity": "0%",
+      "location": "Stanford, CA",
+      "applyUrl": "https://startx.com/apply",
+      "nextDeadline": null
+    },
+    {
+      "id": "boost-vc",
+      "name": "Boost VC",
+      "shortName": "Boost",
+      "type": "Accelerator",
+      "investment": "$500K",
+      "equity": "15% (Tribe 15 program)",
+      "location": "San Mateo, CA",
+      "applyUrl": "https://www.boost.vc/apply",
+      "nextDeadline": null
+    },
+    {
+      "id": "newchip",
+      "name": "Newchip",
+      "shortName": "Newchip",
+      "type": "Accelerator",
+      "investment": "Funding connections",
+      "equity": "0%",
+      "location": "Austin, TX (virtual-first)",
+      "applyUrl": "https://newchip.com/apply",
+      "nextDeadline": null
+    },
+    {
+      "id": "founder-institute",
+      "name": "Founder Institute",
+      "shortName": "FI",
+      "type": "Pre-Accelerator",
+      "investment": "No direct investment",
+      "equity": "~4% (warrant)",
+      "location": "200+ cities globally",
+      "applyUrl": "https://fi.co/apply",
+      "nextDeadline": null
+    },
+    {
+      "id": "capital-factory",
+      "name": "Capital Factory",
+      "shortName": "CapFac",
+      "type": "Accelerator",
+      "investment": "Access to investor network",
+      "equity": "Varies",
+      "location": "Austin, TX",
+      "applyUrl": "https://www.capitalfactory.com/accelerator/",
+      "nextDeadline": null
+    },
+    {
+      "id": "metaprop",
+      "name": "MetaProp",
+      "shortName": "MetaProp",
+      "type": "Accelerator",
+      "investment": "Up to $250K",
+      "equity": "Varies",
+      "location": "New York City",
+      "applyUrl": "https://www.metaprop.vc/apply",
+      "nextDeadline": null
+    },
+    {
+      "id": "elemental-excelerator",
+      "name": "Elemental Excelerator",
+      "shortName": "Elemental",
+      "type": "Accelerator",
+      "investment": "Up to $1M",
+      "equity": "Non-dilutive",
+      "location": "Hawaii / Oakland",
+      "applyUrl": "https://elementalexcelerator.com/apply/",
+      "nextDeadline": null
+    },
+    {
+      "id": "thiel-fellowship",
+      "name": "Thiel Fellowship",
+      "shortName": "Thiel",
+      "type": "Fellowship",
+      "investment": "$100K",
+      "equity": "0%",
+      "location": "Anywhere",
+      "applyUrl": "https://thielfellowship.org/",
+      "nextDeadline": null
+    },
+    {
+      "id": "kleiner-fellows",
+      "name": "Kleiner Perkins Fellows",
+      "shortName": "KP Fellows",
+      "type": "Fellowship",
+      "investment": "Stipend + placement",
+      "equity": "0%",
+      "location": "San Francisco Bay Area",
+      "applyUrl": "https://fellows.kleinerperkins.com/",
+      "nextDeadline": null
+    },
+    {
+      "id": "first-round-capital",
+      "name": "First Round Capital",
+      "shortName": "First Round",
+      "type": "VC/Accelerator",
+      "investment": "$500K-$2M",
+      "equity": "Varies",
+      "location": "San Francisco, NYC",
+      "applyUrl": "https://firstround.com/",
+      "nextDeadline": null
+    },
+    {
+      "id": "google-for-startups",
+      "name": "Google for Startups Accelerator",
+      "shortName": "Google",
+      "type": "Accelerator",
+      "investment": "Equity-free support",
+      "equity": "0%",
+      "location": "Multiple (US, LATAM, Europe, etc.)",
+      "applyUrl": "https://startup.google.com/programs/accelerator/",
+      "nextDeadline": null
+    },
+    {
+      "id": "microsoft-startups",
+      "name": "Microsoft for Startups",
+      "shortName": "MS Startups",
+      "type": "Accelerator",
+      "investment": "Up to $150K Azure credits",
+      "equity": "0%",
+      "location": "Global (virtual)",
+      "applyUrl": "https://www.microsoft.com/en-us/startups",
+      "nextDeadline": null
+    },
+    {
+      "id": "aws-activate",
+      "name": "AWS Activate",
+      "shortName": "AWS",
+      "type": "Accelerator",
+      "investment": "Up to $100K AWS credits",
+      "equity": "0%",
+      "location": "Global (virtual)",
+      "applyUrl": "https://aws.amazon.com/activate/",
+      "nextDeadline": null
+    },
+    {
+      "id": "nvidia-inception",
+      "name": "NVIDIA Inception",
+      "shortName": "Inception",
+      "type": "Accelerator",
+      "investment": "GPU credits + support",
+      "equity": "0%",
+      "location": "Global (virtual)",
+      "applyUrl": "https://www.nvidia.com/en-us/deep-learning-ai/startups/",
+      "nextDeadline": null
+    },
+    {
+      "id": "stripe-atlas",
+      "name": "Stripe Atlas",
+      "shortName": "Atlas",
+      "type": "Formation Service",
+      "investment": "Perks package",
+      "equity": "0%",
+      "location": "Global (Delaware incorporation)",
+      "applyUrl": "https://stripe.com/atlas",
+      "nextDeadline": null
+    },
+    {
+      "id": "cal-hacks",
+      "name": "Berkeley SkyDeck",
+      "shortName": "SkyDeck",
+      "type": "Accelerator",
+      "investment": "$200K",
+      "equity": "~4%",
+      "location": "Berkeley, CA",
+      "applyUrl": "https://skydeck.berkeley.edu/apply/",
+      "nextDeadline": null
+    },
+    {
+      "id": "techstars-tokyo",
+      "name": "Techstars Tokyo",
+      "shortName": "TS Tokyo",
+      "type": "Accelerator",
+      "investment": "$120K",
+      "equity": "6%",
+      "location": "Tokyo, Japan",
+      "applyUrl": "https://www.techstars.com/accelerators/tokyo",
+      "nextDeadline": {
+        "batch": "2026",
+        "deadline": "2026-05-06T23:59:59Z",
+        "deadlineDisplay": "May 6, 2026"
+      }
+    }
+  ],
+  "upcomingDeadlines": [
+    {
+      "program": "Y Combinator",
+      "programId": "ycombinator",
+      "shortName": "YC",
+      "batch": "Current Batch",
+      "deadline": "2026-02-10T04:59:59.000Z",
+      "deadlineDisplay": "February 9 at 8pm PT",
+      "daysLeft": 7,
+      "investment": "$500K",
+      "applyUrl": "https://apply.ycombinator.com/",
+      "location": "San Francisco, CA (in-person required)"
+    },
+    {
+      "program": "Antler",
+      "programId": "antler",
+      "shortName": "Antler",
+      "batch": "Singapore",
+      "deadline": "2026-02-23T23:59:59Z",
+      "deadlineDisplay": "February 23, 2026",
+      "daysLeft": 21,
+      "investment": "$250K",
+      "applyUrl": "https://www.antler.co/apply",
+      "location": "28 cities globally"
+    },
+    {
+      "program": "Antler",
+      "programId": "antler",
+      "shortName": "Antler",
+      "batch": "Nairobi",
+      "deadline": "2026-03-02T23:59:59Z",
+      "deadlineDisplay": "March 2, 2026",
+      "daysLeft": 28,
+      "investment": "$250K",
+      "applyUrl": "https://www.antler.co/apply",
+      "location": "28 cities globally"
+    },
+    {
+      "program": "Antler",
+      "programId": "antler",
+      "shortName": "Antler",
+      "batch": "Oslo/Stockholm/Helsinki/Copenhagen",
+      "deadline": "2026-03-03T23:59:59Z",
+      "deadlineDisplay": "March 3, 2026",
+      "daysLeft": 29,
+      "investment": "$250K",
+      "applyUrl": "https://www.antler.co/apply",
+      "location": "28 cities globally"
+    },
+    {
+      "program": "Antler",
+      "programId": "antler",
+      "shortName": "Antler",
+      "batch": "Amsterdam/Berlin/Munich",
+      "deadline": "2026-03-09T23:59:59Z",
+      "deadlineDisplay": "March 9, 2026",
+      "daysLeft": 35,
+      "investment": "$250K",
+      "applyUrl": "https://www.antler.co/apply",
+      "location": "28 cities globally"
+    },
+    {
+      "program": "Antler",
+      "programId": "antler",
+      "shortName": "Antler",
+      "batch": "London",
+      "deadline": "2026-03-10T23:59:59Z",
+      "deadlineDisplay": "March 10, 2026",
+      "daysLeft": 36,
+      "investment": "$250K",
+      "applyUrl": "https://www.antler.co/apply",
+      "location": "28 cities globally"
+    },
+    {
+      "program": "Antler",
+      "programId": "antler",
+      "shortName": "Antler",
+      "batch": "NYC/Austin/San Francisco",
+      "deadline": "2026-03-16T23:59:59Z",
+      "deadlineDisplay": "March 16, 2026",
+      "daysLeft": 42,
+      "investment": "$250K",
+      "applyUrl": "https://www.antler.co/apply",
+      "location": "28 cities globally"
+    },
+    {
+      "program": "Antler",
+      "programId": "antler",
+      "shortName": "Antler",
+      "batch": "Seoul",
+      "deadline": "2026-03-16T23:59:59Z",
+      "deadlineDisplay": "March 16, 2026",
+      "daysLeft": 42,
+      "investment": "$250K",
+      "applyUrl": "https://www.antler.co/apply",
+      "location": "28 cities globally"
+    }
+  ],
+  "stats": {
+    "totalPrograms": 41,
+    "activeDeadlines": 8,
+    "lastUpdated": "2026-02-03T06:02:33.713Z"
+  }
+}

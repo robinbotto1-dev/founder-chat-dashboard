@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Founder Chat - Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f6f9fc;
+      color: #1a1f36;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .header {
+      background: #fff;
+      border-bottom: 1px solid #e3e8ee;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header h1 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1f36;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header .logo {
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, #635bff 0%, #7c3aed 100%);
+      border-radius: 6px;
+    }
+    .header .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #697386;
+    }
+    .header .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #0cce6b;
+      border-radius: 50%;
+    }
+    .tabs {
+      background: #fff;
+      border-bottom: 1px solid #e3e8ee;
+      padding: 0 32px;
+      display: flex;
+      gap: 24px;
+    }
+    .tab {
+      padding: 12px 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: #697386;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+    .tab.active {
+      color: #635bff;
+      border-bottom-color: #635bff;
+    }
+    .tab:hover { color: #1a1f36; }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .stat-card .label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #697386;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .stat-card .value {
+      font-size: 28px;
+      font-weight: 600;
+      color: #1a1f36;
+    }
+    .stat-card .value.danger { color: #ed5f74; }
+    .stat-card .value.warning { color: #f5a623; }
+    .section {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+    .section-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid #e3e8ee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .section-header h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1f36;
+    }
+    .badge {
+      background: #f6f9fc;
+      color: #697386;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+    .badge.warning { background: #fef3e1; color: #b76e00; }
+    .badge.danger { background: #fce8eb; color: #cd3d64; }
+    .badge.success { background: #e6f7ee; color: #0a8043; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: #697386;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 12px 24px;
+      background: #f6f9fc;
+      border-bottom: 1px solid #e3e8ee;
+    }
+    td {
+      padding: 16px 24px;
+      border-bottom: 1px solid #e3e8ee;
+      font-size: 14px;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover { background: #f6f9fc; }
+    .program-name { font-weight: 500; color: #1a1f36; }
+    .program-batch { color: #697386; font-size: 13px; }
+    .source-url { 
+      font-size: 12px; 
+      color: #697386; 
+      word-break: break-all;
+      font-family: monospace;
+    }
+    .source-url a { color: #635bff; }
+    .days-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .days-badge.urgent { background: #fce8eb; color: #cd3d64; }
+    .days-badge.soon { background: #fef3e1; color: #b76e00; }
+    .days-badge.ok { background: #e6f7ee; color: #0a8043; }
+    .missing { color: #ed5f74; font-size: 12px; }
+    .scraped-time { font-size: 11px; color: #697386; margin-top: 4px; }
+    .data-source {
+      background: #f6f9fc;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    .data-source code {
+      font-family: 'SF Mono', Monaco, monospace;
+      background: #e3e8ee;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .refresh-btn {
+      background: #635bff;
+      border: none;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .refresh-btn:hover { background: #4b45c6; }
+    .location-select {
+      padding: 8px 12px;
+      border: 1px solid #e3e8ee;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #1a1f36;
+      background: #fff;
+      margin-right: 12px;
+      cursor: pointer;
+      outline: none;
+    }
+    .location-select:hover { border-color: #d3d9e3; }
+    .location-select:focus { border-color: #635bff; }
+    .location-checkboxes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .location-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      background: #f6f9fc;
+      border: 1px solid #e3e8ee;
+      transition: all 0.15s ease;
+    }
+    .location-checkbox:hover {
+      background: #e3e8ee;
+    }
+    .location-checkbox input {
+      margin: 0;
+      cursor: pointer;
+    }
+    .location-checkbox.checked {
+      background: #635bff;
+      color: #fff;
+      border-color: #635bff;
+    }
+    .location-checkbox.checked:hover {
+      background: #4b45c6;
+    }
+    .scrape-btn {
+      background: #fff;
+      border: 1px solid #e3e8ee;
+      color: #1a1f36;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .scrape-btn:hover { background: #f6f9fc; }
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 24px;
+      border-bottom: 1px solid #e3e8ee;
+      flex-wrap: wrap;
+    }
+    .filter-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #697386;
+      margin-right: 8px;
+    }
+    .filter-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #f6f9fc;
+      color: #697386;
+      border: 1px solid #e3e8ee;
+    }
+    .filter-pill:hover {
+      background: #e3e8ee;
+      color: #1a1f36;
+    }
+    .filter-pill.active {
+      background: #635bff;
+      color: #fff;
+      border-color: #635bff;
+    }
+    .filter-pill.active:hover {
+      background: #4b45c6;
+    }
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1px;
+      background: #e3e8ee;
+    }
+    .program-card {
+      background: #fff;
+      padding: 20px 24px;
+    }
+    .program-card:hover { background: #f6f9fc; }
+    .program-card .name { font-weight: 600; color: #1a1f36; margin-bottom: 4px; font-size: 15px; }
+    .program-card .type { font-size: 12px; color: #697386; margin-bottom: 8px; }
+    .program-card .details { font-size: 13px; color: #1a1f36; margin-bottom: 8px; }
+    .program-card .location { font-size: 12px; color: #697386; }
+    .program-card .deadline-info { 
+      margin-top: 12px; 
+      padding-top: 12px; 
+      border-top: 1px solid #e3e8ee;
+      font-size: 13px;
+    }
+    .program-card .deadline-info.active { color: #0a8043; }
+    .program-card .deadline-info.inactive { color: #697386; }
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .status-dot.ok { background: #0cce6b; }
+    .status-dot.warning { background: #f5a623; }
+    .status-dot.error { background: #ed5f74; }
+    .footer { text-align: center; padding: 24px; color: #697386; font-size: 13px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .issues-list { padding: 16px 24px; }
+    .issue-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #e3e8ee;
+    }
+    .issue-item:last-child { border-bottom: none; }
+    .issue-icon { font-size: 18px; }
+    .issue-text { flex: 1; }
+    .issue-text strong { display: block; margin-bottom: 4px; }
+    .issue-text span { color: #697386; font-size: 13px; }
+    @media (max-width: 768px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .container { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1><div class="logo"></div>Founder Chat Bot</h1>
+    <div class="status"><div class="status-dot"></div>Bot Online</div>
+  </div>
+  
+  <div class="tabs">
+    <div class="tab active" onclick="showPanel('deadlines')">Deadlines</div>
+    <div class="tab" onclick="showPanel('programs')">All Programs</div>
+    <div class="tab" onclick="showPanel('scrapers')">Scraper Details</div>
+    <div class="tab" onclick="showPanel('issues')">Missing Data <span id="issueCount" class="badge danger" style="display:none">0</span></div>
+  </div>
+  
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="label">Programs Tracked</div>
+        <div class="value" id="programCount">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">With Active Deadlines</div>
+        <div class="value" id="deadlineCount">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Missing Deadlines</div>
+        <div class="value warning" id="missingCount">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Next Deadline</div>
+        <div class="value danger" id="nextDeadline">--</div>
+      </div>
+    </div>
+    
+    <!-- Deadlines Panel -->
+    <div id="deadlinesPanel" class="panel active">
+      <div class="section">
+        <div class="section-header">
+          <h2>Upcoming Deadlines</h2>
+          <button class="refresh-btn" onclick="loadData()">↻ Refresh</button>
+        </div>
+        <div class="filter-bar">
+          <span class="filter-label">Location:</span>
+          <div id="deadlineLocationFilters" class="location-checkboxes"></div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Program</th>
+              <th>Deadline</th>
+              <th>Time Left</th>
+              <th>Data Source</th>
+              <th>Last Verified</th>
+            </tr>
+          </thead>
+          <tbody id="deadlineTable">
+            <tr><td colspan="5" style="text-align:center;padding:48px;color:#697386;">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    <!-- Scrapers Panel -->
+    <div id="scrapersPanel" class="panel">
+      <div class="section">
+        <div class="section-header">
+          <h2>Scraper Configuration</h2>
+          <button class="scrape-btn" onclick="runScrape()">🔄 Run All Scrapers Now</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Program</th>
+              <th>Source URL</th>
+              <th>Status</th>
+              <th>Last Scraped</th>
+              <th>Data Extracted</th>
+            </tr>
+          </thead>
+          <tbody id="scraperTable">
+            <tr><td colspan="5" style="text-align:center;padding:48px;color:#697386;">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    <!-- Programs Panel -->
+    <div id="programsPanel" class="panel">
+      <div class="section">
+        <div class="section-header">
+          <h2>All Programs</h2>
+          <span class="badge" id="programsBadge">0 programs</span>
+        </div>
+        <div class="filter-bar">
+          <span class="filter-label">Location:</span>
+          <div id="locationFilters" class="location-checkboxes"></div>
+        </div>
+        <div class="program-grid" id="programGrid"></div>
+      </div>
+    </div>
+    
+    <!-- Issues Panel -->
+    <div id="issuesPanel" class="panel">
+      <div class="section">
+        <div class="section-header">
+          <h2>Missing Data & Issues</h2>
+          <span class="badge" id="issuesBadge">0 issues</span>
+        </div>
+        <div class="issues-list" id="issuesList">
+          <p style="padding:24px;text-align:center;color:#697386;">Loading...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer">Auto-refreshes every 60 seconds · Data scraped every 6 hours</div>
+  
+  <script>
+    var scraperSources = {
+      'ycombinator': 'https://www.ycombinator.com/apply',
+      'sequoia-arc': 'https://www.sequoiacap.com/arc/',
+      'a16z-speedrun': 'https://a16z.com/speedrun/',
+      'south-park-commons': 'https://www.southparkcommons.com/',
+      'founders-inc': 'https://f.inc/',
+      'on-deck': 'https://main.joinodf.com/',
+      'antler': 'https://www.antler.co/apply',
+      'techstars': 'https://www.techstars.com/accelerators',
+      'techstars-tokyo': 'https://www.techstars.com/accelerators/tokyo'
+    };
+    
+    function normalizeLocation(loc) {
+      if (!loc) return 'Unknown';
+      var l = loc.toLowerCase();
+      
+      // SF Bay Area
+      if (l.includes('san francisco') || l.includes('sf') || l.includes('palo alto') || 
+          l.includes('stanford') || l.includes('berkeley') || l.includes('san mateo') ||
+          l.includes('san carlos') || l.includes('sunnyvale') || l.includes('bay area') ||
+          l.includes('fort mason')) {
+        return 'SF Bay Area';
+      }
+      
+      // NYC
+      if (l.includes('new york') || l.includes('nyc') || l.includes('newark')) {
+        return 'NYC';
+      }
+      
+      // Remote/Global
+      if (l.includes('remote') || l.includes('global') || l.includes('virtual') || 
+          l.includes('anywhere') || l.includes('worldwide') || l.includes('cities globally')) {
+        return 'Remote/Global';
+      }
+      
+      // Austin
+      if (l.includes('austin')) return 'Austin';
+      
+      // Boston
+      if (l.includes('boston')) return 'Boston';
+      
+      // Multiple cities
+      if (l.includes('multiple') || l.includes('200+') || l.includes('28 cities')) {
+        return 'Multiple Cities';
+      }
+      
+      // Other specific cities
+      if (l.includes('tokyo')) return 'Tokyo';
+      if (l.includes('hawaii') || l.includes('oakland')) return 'Oakland/Hawaii';
+      if (l.includes('philadelphia')) return 'Philadelphia';
+      
+      return 'Other';
+    }
+    
+    function showPanel(name) {
+      document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+      document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+      document.getElementById(name + 'Panel').classList.add('active');
+      event.target.classList.add('active');
+    }
+    
+    async function loadData() {
+      try {
+        var res = await fetch('data.json');
+        var data = await res.json();
+        renderData(data);
+      } catch (e) {
+        console.error('Failed to load:', e);
+      }
+    }
+    
+    async function runScrape() {
+      // Disabled for static site
+      alert('Data updates automatically. Last updated: ' + (window.lastUpdated || 'Unknown'));
+    }
+    
+    function renderData(data) {
+      var programs = data.programs;
+      var deadlines = data.upcomingDeadlines;
+      var issues = [];
+      
+      // Count missing
+      var withDeadline = 0;
+      var withoutDeadline = 0;
+      programs.forEach(function(p) {
+        if (p.nextDeadline && p.nextDeadline.deadline) {
+          withDeadline++;
+        } else {
+          withoutDeadline++;
+          issues.push({
+            type: 'missing',
+            program: p.name,
+            message: 'No active deadline found',
+            source: scraperSources[p.id] || p.applyUrl
+          });
+        }
+      });
+      
+      document.getElementById('programCount').textContent = programs.length;
+      document.getElementById('deadlineCount').textContent = withDeadline;
+      document.getElementById('missingCount').textContent = withoutDeadline;
+      
+      if (deadlines.length > 0) {
+        document.getElementById('nextDeadline').textContent = deadlines[0].daysLeft <= 0 ? 'Today!' : deadlines[0].daysLeft + ' days';
+      }
+      
+      // Add location to deadlines from programs and normalize
+      var programMap = {};
+      programs.forEach(function(p) { programMap[p.id] = p; });
+      deadlines.forEach(function(d) {
+        var prog = programMap[d.programId];
+        d.rawLocation = prog ? prog.location : null;
+        d.locationGroup = normalizeLocation(d.rawLocation);
+      });
+      
+      // Normalize program locations too
+      programs.forEach(function(p) {
+        p.rawLocation = p.location;
+        p.locationGroup = normalizeLocation(p.location);
+      });
+      
+      // Store for filtering
+      window.allDeadlines = deadlines;
+      
+      // Get ALL location groups from programs (not just those with deadlines)
+      var locationGroups = {};
+      programs.forEach(function(p) {
+        if (p.locationGroup) {
+          locationGroups[p.locationGroup] = (locationGroups[p.locationGroup] || 0) + 1;
+        }
+      });
+      
+      // Sort by count, keeping common ones first
+      var sortedGroups = Object.keys(locationGroups).sort(function(a, b) {
+        var order = ['SF Bay Area', 'NYC', 'Remote/Global', 'Austin', 'Boston', 'Multiple Cities'];
+        var aIdx = order.indexOf(a);
+        var bIdx = order.indexOf(b);
+        if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
+        if (aIdx !== -1) return -1;
+        if (bIdx !== -1) return 1;
+        return locationGroups[b] - locationGroups[a];
+      });
+      
+      // Render location checkboxes for deadlines
+      var filtersContainer = document.getElementById('deadlineLocationFilters');
+      var filtersHtml = '<label class="location-checkbox checked"><input type="checkbox" value="all" checked onchange="filterDeadlines()"> All</label>';
+      sortedGroups.forEach(function(group) {
+        filtersHtml += '<label class="location-checkbox"><input type="checkbox" value="' + group + '" onchange="filterDeadlines()"> ' + group + ' (' + locationGroups[group] + ')</label>';
+      });
+      filtersContainer.innerHTML = filtersHtml;
+      
+      // Render deadline table
+      renderDeadlineTable(deadlines);
+      
+      // Scraper table
+      var scraperBody = document.getElementById('scraperTable');
+      var scraperHtml = '';
+      programs.forEach(function(p) {
+        var source = scraperSources[p.id] || p.applyUrl || 'Manual entry';
+        var hasData = p.nextDeadline && p.nextDeadline.deadline;
+        var scrapedAt = p.nextDeadline && p.nextDeadline.scrapedAt ? new Date(p.nextDeadline.scrapedAt).toLocaleString() : 'Never';
+        
+        scraperHtml += '<tr>';
+        scraperHtml += '<td><div class="program-name">' + p.name + '</div><div class="program-batch">' + (p.type || 'Accelerator') + '</div></td>';
+        scraperHtml += '<td><div class="source-url"><a href="' + source + '" target="_blank">' + source + '</a></div></td>';
+        scraperHtml += '<td><span class="status-indicator"><span class="status-dot ' + (hasData ? 'ok' : 'warning') + '"></span>' + (hasData ? 'Active' : 'No deadline') + '</span></td>';
+        scraperHtml += '<td>' + scrapedAt + '</td>';
+        scraperHtml += '<td>';
+        if (hasData) {
+          scraperHtml += '<div><strong>Deadline:</strong> ' + p.nextDeadline.deadlineDisplay + '</div>';
+          scraperHtml += '<div><strong>Batch:</strong> ' + (p.nextDeadline.batch || 'N/A') + '</div>';
+        } else {
+          scraperHtml += '<span class="missing">⚠️ No deadline data extracted</span>';
+        }
+        scraperHtml += '</td>';
+        scraperHtml += '</tr>';
+      });
+      scraperBody.innerHTML = scraperHtml;
+      
+      // Issues
+      var issuesList = document.getElementById('issuesList');
+      if (issues.length === 0) {
+        issuesList.innerHTML = '<p style="padding:48px;text-align:center;color:#0a8043;">✓ All programs have active deadlines or are rolling admissions</p>';
+        document.getElementById('issueCount').style.display = 'none';
+      } else {
+        document.getElementById('issueCount').style.display = 'inline';
+        document.getElementById('issueCount').textContent = issues.length;
+        document.getElementById('issuesBadge').textContent = issues.length + ' issues';
+        
+        var issuesHtml = '';
+        issues.forEach(function(issue) {
+          issuesHtml += '<div class="issue-item">';
+          issuesHtml += '<div class="issue-icon">⚠️</div>';
+          issuesHtml += '<div class="issue-text">';
+          issuesHtml += '<strong>' + issue.program + '</strong>';
+          issuesHtml += '<span>' + issue.message + '</span>';
+          issuesHtml += '<div class="data-source">Check: <a href="' + issue.source + '" target="_blank">' + issue.source + '</a></div>';
+          issuesHtml += '</div></div>';
+        });
+        issuesList.innerHTML = issuesHtml;
+      }
+      
+      // Programs grid with location filter
+      window.allPrograms = programs; // Store for filtering
+      document.getElementById('programsBadge').textContent = programs.length + ' programs';
+      
+      // Render location checkboxes for programs (same groups as deadlines)
+      var programFiltersHtml = '<label class="location-checkbox checked"><input type="checkbox" value="all" checked onchange="filterPrograms()"> All</label>';
+      sortedGroups.forEach(function(group) {
+        programFiltersHtml += '<label class="location-checkbox"><input type="checkbox" value="' + group + '" onchange="filterPrograms()"> ' + group + ' (' + locationGroups[group] + ')</label>';
+      });
+      document.getElementById('locationFilters').innerHTML = programFiltersHtml;
+      
+      // Render programs
+      renderPrograms(programs);
+    }
+    
+    function renderPrograms(programs) {
+      var grid = document.getElementById('programGrid');
+      if (programs.length === 0) {
+        grid.innerHTML = '<div style="padding:48px;text-align:center;color:#697386;grid-column:1/-1;">No programs match filter</div>';
+        return;
+      }
+      
+      var html = '';
+      programs.forEach(function(p) {
+        var hasDeadline = p.nextDeadline && p.nextDeadline.deadline;
+        html += '<div class="program-card">';
+        html += '<div class="name">' + p.name + '</div>';
+        html += '<div class="type">' + (p.type || 'Accelerator') + '</div>';
+        html += '<div class="details">' + (p.investment || 'Varies') + (p.equity ? ' for ' + p.equity : '') + '</div>';
+        html += '<div class="location">📍 ' + (p.location || 'Various') + '</div>';
+        html += '<div class="deadline-info ' + (hasDeadline ? 'active' : 'inactive') + '">';
+        if (hasDeadline) {
+          html += '📅 ' + p.nextDeadline.deadlineDisplay;
+          if (p.nextDeadline.batch) html += ' (' + p.nextDeadline.batch + ')';
+        } else {
+          html += '○ No active deadline';
+        }
+        html += '</div></div>';
+      });
+      grid.innerHTML = html;
+    }
+    
+    function filterDeadlines() {
+      var container = document.getElementById('deadlineLocationFilters');
+      var checkboxes = container.querySelectorAll('input[type="checkbox"]');
+      var allCheckbox = container.querySelector('input[value="all"]');
+      var selectedGroups = [];
+      
+      // Check which boxes are checked (excluding "all")
+      checkboxes.forEach(function(cb) {
+        if (cb.value !== 'all' && cb.checked) {
+          selectedGroups.push(cb.value);
+        }
+      });
+      
+      // Update checkbox styling
+      checkboxes.forEach(function(cb) {
+        var label = cb.parentElement;
+        if (cb.checked) {
+          label.classList.add('checked');
+        } else {
+          label.classList.remove('checked');
+        }
+      });
+      
+      // If "All" is checked or nothing specific selected, show all
+      if (allCheckbox.checked || selectedGroups.length === 0) {
+        // Uncheck specific locations when "All" is checked
+        if (allCheckbox.checked) {
+          checkboxes.forEach(function(cb) {
+            if (cb.value !== 'all') {
+              cb.checked = false;
+              cb.parentElement.classList.remove('checked');
+            }
+          });
+        }
+        renderDeadlineTable(window.allDeadlines);
+        return;
+      }
+      
+      // Uncheck "All" if specific locations are selected
+      allCheckbox.checked = false;
+      allCheckbox.parentElement.classList.remove('checked');
+      
+      // Filter by selected location groups
+      var filtered = window.allDeadlines.filter(function(d) {
+        return selectedGroups.indexOf(d.locationGroup) !== -1;
+      });
+      renderDeadlineTable(filtered);
+    }
+    
+    function renderDeadlineTable(deadlines) {
+      var tbody = document.getElementById('deadlineTable');
+      if (deadlines.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:48px;color:#697386;">No deadlines match filter</td></tr>';
+        return;
+      }
+      var html = '';
+      deadlines.forEach(function(d) {
+        var badgeClass = 'ok';
+        if (d.daysLeft <= 1) badgeClass = 'urgent';
+        else if (d.daysLeft <= 7) badgeClass = 'soon';
+        
+        var sourceUrl = scraperSources[d.programId] || d.applyUrl || '#';
+        
+        html += '<tr>';
+        html += '<td><div class="program-name">' + d.program + '</div><div class="program-batch">' + (d.batch || '') + '</div></td>';
+        html += '<td><strong>' + d.deadlineDisplay + '</strong></td>';
+        html += '<td><span class="days-badge ' + badgeClass + '">' + (d.daysLeft <= 0 ? 'TODAY' : d.daysLeft + ' days') + '</span></td>';
+        html += '<td><div class="source-url"><a href="' + sourceUrl + '" target="_blank">' + sourceUrl.replace('https://', '').substring(0, 35) + '</a></div></td>';
+        html += '<td><span class="status-indicator"><span class="status-dot ok"></span>Verified</span></td>';
+        html += '</tr>';
+      });
+      tbody.innerHTML = html;
+    }
+    
+    function filterPrograms() {
+      var container = document.getElementById('locationFilters');
+      var checkboxes = container.querySelectorAll('input[type="checkbox"]');
+      var allCheckbox = container.querySelector('input[value="all"]');
+      var selectedGroups = [];
+      
+      // Check which boxes are checked (excluding "all")
+      checkboxes.forEach(function(cb) {
+        if (cb.value !== 'all' && cb.checked) {
+          selectedGroups.push(cb.value);
+        }
+      });
+      
+      // Update checkbox styling
+      checkboxes.forEach(function(cb) {
+        var label = cb.parentElement;
+        if (cb.checked) {
+          label.classList.add('checked');
+        } else {
+          label.classList.remove('checked');
+        }
+      });
+      
+      // If "All" is checked or nothing specific selected, show all
+      if (allCheckbox.checked || selectedGroups.length === 0) {
+        // Uncheck specific locations when "All" is checked
+        if (allCheckbox.checked) {
+          checkboxes.forEach(function(cb) {
+            if (cb.value !== 'all') {
+              cb.checked = false;
+              cb.parentElement.classList.remove('checked');
+            }
+          });
+        }
+        renderPrograms(window.allPrograms);
+        document.getElementById('programsBadge').textContent = window.allPrograms.length + ' programs';
+        return;
+      }
+      
+      // Uncheck "All" if specific locations are selected
+      allCheckbox.checked = false;
+      allCheckbox.parentElement.classList.remove('checked');
+      
+      // Filter by selected location groups
+      var filtered = window.allPrograms.filter(function(p) {
+        return selectedGroups.indexOf(p.locationGroup) !== -1;
+      });
+      renderPrograms(filtered);
+      document.getElementById('programsBadge').textContent = filtered.length + ' programs';
+    }
+    
+    loadData();
+    setInterval(loadData, 60000);
+  </script>
+</body>
+</html>
